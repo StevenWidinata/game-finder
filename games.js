@@ -6,6 +6,7 @@
 //   category    one of the categories below (or a new one)
 //   description what the game is, in plain words (helps search!)
 //   tags        extra words people might search for
+//   icon        optional icon URL, for sites Google's favicon service has no icon for
 window.STARTER_GAMES = [
   // ---------- Words ----------
   { id: "wordle", name: "Wordle", url: "https://www.nytimes.com/games/wordle/index.html", category: "Words",
@@ -15,6 +16,7 @@ window.STARTER_GAMES = [
   { id: "octordle", name: "Octordle", url: "https://www.merriam-webster.com/games/octordle/", category: "Words",
     description: "Solve 8 Wordles at once in 13 tries.", tags: ["eight", "8 words", "wordle"] },
   { id: "kilordle", name: "Kilordle", url: "https://jonesnxt.github.io/kilordle/", category: "Words",
+    icon: "https://jonesnxt.github.io/kilordle/favicon.png",
     description: "1000 Wordle boards at the same time.", tags: ["thousand", "many", "wordle"] },
   { id: "absurdle", name: "Absurdle", url: "https://qntm.org/files/absurdle/absurdle.html", category: "Words",
     description: "Evil Wordle — the answer changes to dodge your guesses.", tags: ["hard", "adversarial", "wordle"] },

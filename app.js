@@ -171,7 +171,7 @@
     const box = h("div", { class: cls, "aria-hidden": "true" });
     if (!state.settings.icons) { box.textContent = letter; return box; }
     const img = h("img", {
-      src: `https://www.google.com/s2/favicons?domain=${encodeURIComponent(hostOf(g.url))}&sz=64`,
+      src: g.icon || `https://www.google.com/s2/favicons?domain=${encodeURIComponent(hostOf(g.url))}&sz=64`,
       alt: "", loading: "lazy", width: "28", height: "28", draggable: "false",
     });
     img.addEventListener("error", () => { box.textContent = letter; });
