@@ -6,7 +6,8 @@
 //   category    one of the categories below (or a new one)
 //   description what the game is, in plain words (helps search!)
 //   tags        extra words people might search for
-//   icon        optional icon URL, for sites Google's favicon service has no icon for
+// The little picture in a game's folder is drawn in art.js (CARDS, by id).
+// A game without one gets a picture made from its first letter.
 window.STARTER_GAMES = [
   // ---------- Words ----------
   { id: "wordle", name: "Wordle", url: "https://www.nytimes.com/games/wordle/index.html", category: "Words",
@@ -16,10 +17,9 @@ window.STARTER_GAMES = [
   { id: "octordle", name: "Octordle", url: "https://www.merriam-webster.com/games/octordle/", category: "Words",
     description: "Solve 8 Wordles at once in 13 tries.", tags: ["eight", "8 words", "wordle"] },
   { id: "kilordle", name: "Kilordle", url: "https://jonesnxt.github.io/kilordle/", category: "Words",
-    icon: "https://jonesnxt.github.io/kilordle/favicon.png",
     description: "1000 Wordle boards at the same time.", tags: ["thousand", "many", "wordle"] },
   { id: "absurdle", name: "Absurdle", url: "https://qntm.org/files/absurdle/absurdle.html", category: "Words",
-    description: "Evil Wordle — the answer changes to dodge your guesses.", tags: ["hard", "adversarial", "wordle"] },
+    description: "Evil Wordle. The answer changes to dodge your guesses.", tags: ["hard", "adversarial", "wordle"] },
   { id: "wordle-unlimited", name: "Wordle Unlimited", url: "https://wordleunlimited.org/", category: "Words",
     description: "Play Wordle as many times as you want.", tags: ["infinite", "practice", "wordle"] },
   { id: "semantle", name: "Semantle", url: "https://semantle.com/", category: "Words",
@@ -32,8 +32,6 @@ window.STARTER_GAMES = [
     description: "Find themed words hidden in a letter grid.", tags: ["nyt", "word search", "theme"] },
   { id: "spelling-bee", name: "Spelling Bee", url: "https://www.nytimes.com/puzzles/spelling-bee", category: "Words",
     description: "Make words from 7 letters; always use the center letter.", tags: ["nyt", "honeycomb", "letters"] },
-  { id: "mini-crossword", name: "The Mini Crossword", url: "https://www.nytimes.com/crosswords/game/mini", category: "Words",
-    description: "A small daily crossword you can finish in a minute.", tags: ["nyt", "crossword", "clues"] },
   { id: "waffle", name: "Waffle", url: "https://wafflegame.net/", category: "Words",
     description: "Swap letters in a waffle-shaped grid to fix 6 words.", tags: ["swap", "grid"] },
   { id: "squaredle", name: "Squaredle", url: "https://squaredle.app/", category: "Words",
@@ -43,7 +41,7 @@ window.STARTER_GAMES = [
 
   // ---------- Geography ----------
   { id: "globle", name: "Globle", url: "https://globle-game.com/", category: "Geography",
-    description: "Guess the mystery country on a 3D globe — colors show hot or cold.", tags: ["country", "globe", "map", "world", "hot cold"] },
+    description: "Guess the mystery country on a 3D globe. Colors show hot or cold.", tags: ["country", "globe", "map", "world", "hot cold"] },
   { id: "worldle", name: "Worldle", url: "https://worldle.teuteuf.fr/", category: "Geography",
     description: "Guess the country from its outline shape.", tags: ["country", "shape", "silhouette", "map"] },
   { id: "flagle", name: "Flagle", url: "https://www.flagle.io/", category: "Geography",
@@ -61,9 +59,9 @@ window.STARTER_GAMES = [
 
   // ---------- Numbers & Logic ----------
   { id: "krillion", name: "Krillion", url: "https://krillion.io/", category: "Trivia & More",
-    description: "7 prompts a day — the rarer your answer, the deeper you dive.", tags: ["rare answers", "prompts", "unique", "dive", "deep"] },
+    description: "7 prompts a day. The rarer your answer, the deeper you dive.", tags: ["rare answers", "prompts", "unique", "dive", "deep"] },
   { id: "nerdle", name: "Nerdle", url: "https://nerdlegame.com/", category: "Numbers & Logic",
-    description: "Wordle for math — guess the hidden equation.", tags: ["math", "equation", "numbers"] },
+    description: "Wordle for math. Guess the hidden equation.", tags: ["math", "equation", "numbers"] },
   { id: "mathler", name: "Mathler", url: "https://www.mathler.com/", category: "Numbers & Logic",
     description: "Find the equation that equals the target number.", tags: ["math", "equation", "numbers"] },
   { id: "queens", name: "Queens", url: "https://www.linkedin.com/games/queens", category: "Numbers & Logic",
@@ -105,7 +103,7 @@ window.STARTER_GAMES = [
   { id: "pinpoint", name: "Pinpoint", url: "https://www.linkedin.com/games/pinpoint", category: "Words",
     description: "Guess the category that links the words, in as few clues as possible.", tags: ["linkedin", "category", "link"] },
   { id: "crossclimb", name: "Crossclimb", url: "https://www.linkedin.com/games/crossclimb", category: "Words",
-    description: "Trivia word ladder — solve clues and order the words.", tags: ["linkedin", "ladder", "trivia"] },
+    description: "Trivia word ladder. Solve clues and order the words.", tags: ["linkedin", "ladder", "trivia"] },
 
   // ---------- More Geography ----------
   { id: "globle-capitals", name: "Globle: Capitals", url: "https://globle-capitals.com/", category: "Geography",
@@ -113,15 +111,13 @@ window.STARTER_GAMES = [
   { id: "statele", name: "Statele", url: "https://statele.teuteuf.fr/", category: "Geography",
     description: "Guess the US state from its shape.", tags: ["usa", "america", "state", "shape", "map"] },
   { id: "seterra", name: "Seterra", url: "https://www.geoguessr.com/quiz/seterra", category: "Geography",
-    description: "Map quizzes — click the right country, capital or flag.", tags: ["map quiz", "countries", "learn", "geoguessr"] },
+    description: "Map quizzes. Click the right country, capital or flag.", tags: ["map quiz", "countries", "learn", "geoguessr"] },
   { id: "foodguessr", name: "FoodGuessr", url: "https://www.foodguessr.com/", category: "Geography",
     description: "See a dish, guess where in the world it's from.", tags: ["food", "dish", "cuisine", "location"] },
 
   // ---------- More Numbers & Logic ----------
   { id: "sudoku", name: "Sudoku (NYT)", url: "https://www.nytimes.com/puzzles/sudoku", category: "Numbers & Logic",
     description: "Daily Sudoku in easy, medium and hard.", tags: ["nyt", "numbers", "grid"] },
-  { id: "tiles", name: "Tiles", url: "https://www.nytimes.com/puzzles/tiles", category: "Numbers & Logic",
-    description: "Match tiles that share a pattern to keep your combo going.", tags: ["nyt", "pattern", "match", "relaxing"] },
   { id: "tango", name: "Tango", url: "https://www.linkedin.com/games/tango", category: "Numbers & Logic",
     description: "Fill the grid with suns and moons following the rules.", tags: ["linkedin", "sun", "moon", "binary"] },
   { id: "zip", name: "Zip", url: "https://www.linkedin.com/games/zip", category: "Numbers & Logic",
@@ -131,7 +127,7 @@ window.STARTER_GAMES = [
   { id: "clues-by-sam", name: "Clues by Sam", url: "https://cluesbysam.com/", category: "Numbers & Logic",
     description: "Use clues to work out who is innocent and who is a criminal.", tags: ["detective", "deduction", "criminal"] },
   { id: "minesweeper", name: "Minesweeper Online", url: "https://minesweeper.online/", category: "Numbers & Logic",
-    description: "Classic Minesweeper — clear the board without hitting a mine.", tags: ["mines", "classic"] },
+    description: "Classic Minesweeper. Clear the board without hitting a mine.", tags: ["mines", "classic"] },
 
   // ---------- More Music & Movies ----------
   { id: "spotle", name: "Spotle", url: "https://spotle.io/", category: "Music & Movies",
@@ -146,4 +142,36 @@ window.STARTER_GAMES = [
     description: "Guess the Pokémon from clues.", tags: ["pokemon", "video game"] },
   { id: "who-are-ya", name: "Who Are Ya?", url: "https://playfootball.games/who-are-ya/", category: "Trivia & More",
     description: "Guess the football (soccer) player.", tags: ["football", "soccer", "player", "sport"] },
+
+  // ---------- Added December 2026 (each one opened and checked: free, no subscription) ----------
+  { id: "daily-mini", name: "Mini Crossword", url: "https://minicrossword.com/", category: "Words",
+    description: "A free 5 by 5 crossword every day, plus a harder one.", tags: ["crossword", "clues", "mini", "small"] },
+  { id: "raddle", name: "Raddle", url: "https://raddle.quest/", category: "Words",
+    description: "Climb from one word to another by solving clues in the right order.", tags: ["ladder", "word ladder", "clues", "transform"] },
+  { id: "linxicon", name: "Linxicon", url: "https://linxicon.com/", category: "Words",
+    description: "Link two unrelated words with a chain of words in between.", tags: ["chain", "meaning", "connect"] },
+  { id: "gisnep", name: "Gisnep", url: "https://gisnep.com/", category: "Words",
+    description: "Drop letters into place to reveal a hidden quote.", tags: ["quote", "dropquote", "quotefall", "letters"] },
+  { id: "geogrid", name: "GeoGrid", url: "https://www.geogridgame.com/", category: "Geography",
+    description: "Fill a 3 by 3 grid with countries that match both the row and the column.", tags: ["country", "grid", "flag", "facts"] },
+  { id: "openguessr", name: "OpenGuessr", url: "https://openguessr.com/", category: "Geography",
+    description: "Dropped somewhere in Street View, work out where you are.", tags: ["geoguessr", "street view", "map", "location"] },
+  { id: "hexcodle", name: "Hexcodle", url: "https://hexcodle.com/", category: "Numbers & Logic",
+    description: "See a color and guess its 6-digit hex code.", tags: ["color", "colour", "hex", "design", "code"] },
+  { id: "colorfle", name: "Colorfle", url: "https://colorfle.com/", category: "Numbers & Logic",
+    description: "Mix three colors to match the target color.", tags: ["color", "colour", "mix", "paint"] },
+  { id: "movie-grid", name: "Movie Grid", url: "https://moviegrid.io/", category: "Music & Movies",
+    description: "Fill a 3 by 3 grid with movies that match both clues.", tags: ["film", "actor", "director", "grid"] },
+  { id: "actorle", name: "Actorle", url: "https://actorle.com/", category: "Music & Movies",
+    description: "Guess the mystery actor from their movies.", tags: ["film", "movie", "celebrity"] },
+  { id: "guess-the-game", name: "Guess The Game", url: "https://guessthe.game/", category: "Trivia & More",
+    description: "Guess the video game from its screenshots in 6 tries.", tags: ["video game", "screenshot", "picture"] },
+  { id: "chronophoto", name: "Chronophoto", url: "https://www.chronophoto.app/", category: "Trivia & More",
+    description: "Guess what year 5 old photos were taken.", tags: ["photo", "year", "history", "date"] },
+  { id: "catfishing", name: "Catfishing", url: "https://catfishing.net/", category: "Trivia & More",
+    description: "Guess the Wikipedia article from its categories alone.", tags: ["wikipedia", "article", "knowledge"] },
+  { id: "thrice", name: "Thrice", url: "https://thrice.geekswhodrink.com/", category: "Trivia & More",
+    description: "Trivia with 3 clues per answer. The fewer you need, the more points.", tags: ["pub quiz", "questions", "clues"] },
+  { id: "artle", name: "Artle", url: "https://www.nga.gov/artle", category: "Trivia & More",
+    description: "Guess the artist from 4 artworks.", tags: ["art", "painting", "museum", "gallery"] },
 ];

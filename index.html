@@ -4,177 +4,299 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Game Finder</title>
-  <meta name="description" content="All your daily web games in one place — search, rate and add games.">
-  <meta name="theme-color" content="#6d4aff">
+  <meta name="description" content="Daily web games on one desktop. Open a folder, play, and rate what you liked.">
+  <meta name="theme-color" content="#e9e6da">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.svg">
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Jersey+15&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></symbol>
+      <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="M9 18V9M9 5l11-2v10M3 3l18 18"/><circle cx="6" cy="18" r="3"/></symbol>
+      <symbol id="i-pencil" viewBox="0 0 24 24"><path d="m4 20 1-4L16 5l3 3L8 19l-4 1ZM14 7l3 3"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11Z"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#desktop">Skip to the games</a>
+
   <header class="top">
-    <div class="wrap">
-      <div class="title-row">
-        <h1><span class="logo" aria-hidden="true">🎮</span> Game Finder</h1>
-        <div class="head-btns">
-          <button id="randomBtn" class="btn square" type="button" title="Pick a random game" aria-label="Pick a random game">🎲</button>
-          <button id="settingsBtn" class="btn square" type="button" title="Settings" aria-label="Settings">⚙️</button>
-          <button id="addBtn" class="btn primary" type="button">+ Add</button>
-        </div>
-      </div>
-      <div class="search">
-        <span class="search-icon" aria-hidden="true">🔍</span>
-        <input id="search" type="search" placeholder="Search… try “flag”, “country”, “math”" autocomplete="off" aria-label="Search games">
-      </div>
-      <div class="tabs" role="tablist" aria-label="View">
-        <button id="tabList" role="tab" type="button" data-view="list">🎮 Games</button>
-        <button id="tabBoard" role="tab" type="button" data-view="board">🏆 Tier board</button>
-      </div>
+    <a class="brand" href="#top" translate="no">game finder</a>
+    <nav class="top-nav" aria-label="Main">
+      <button id="navList" type="button">Games</button>
+      <button id="navBoard" type="button">Tier board</button>
+    </nav>
+    <div class="top-tools">
+      <p class="coins" id="coins" title="One coin for each game you play today">
+        <img data-sprite="coin" alt="" width="20" height="20"><span id="coinCount" aria-live="polite">0</span><span class="sr"> games played today</span>
+      </p>
+      <button id="soundBtn" class="round" type="button" aria-pressed="false" aria-label="Sound effects"><svg class="i" aria-hidden="true"><use href="#i-mute"/></svg></button>
+      <button id="settingsBtn" class="round" type="button" aria-label="Settings"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg></button>
+      <button id="addBtn" class="pill" type="button"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span>Add a game</span></button>
     </div>
   </header>
 
-  <main class="wrap">
-    <div id="sharedBanner" class="banner" hidden>
-      <div>
-        <strong>👀 You're looking at someone's shared tier list.</strong>
-        <p>Your own games and tiers are unchanged.</p>
+  <main id="top">
+    <!-- First screen: the desk -->
+    <section class="desk" id="desk">
+      <div class="toys" id="toys" aria-hidden="true"></div>
+
+      <div class="desk-mid">
+        <button id="jumpSearch" class="fake-search" type="button">
+          <svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span id="jumpLabel">Search the games</span><kbd>/</kbd>
+        </button>
+
+        <h1 class="title">
+          <span class="sr">Play today</span>
+          <svg class="word" viewBox="20 22 400 258" aria-hidden="true">
+            <path d="M42 106C43 150 40 210 43 262"/><path d="M43 132C60 96 112 92 119 142C124 192 70 216 44 182"/>
+            <path d="M166 38C163 90 168 150 165 201"/>
+            <path d="M272 120C244 88 206 112 207 156C208 206 252 212 275 166"/><path d="M276 104C273 140 273 180 285 202"/>
+            <path d="M318 106C325 142 338 168 358 186"/><path d="M404 103C390 160 368 222 330 261"/>
+          </svg>
+          <span class="word word-2">
+            <svg viewBox="474 22 562 258" aria-hidden="true">
+              <path d="M517 54C514 110 511 160 520 186C527 205 548 202 558 190"/><path d="M486 109C510 104 534 105 558 106"/>
+              <path d="M776 122C746 88 698 108 700 158C702 209 752 212 776 166"/><path d="M780 40C777 100 777 160 784 202"/>
+              <path d="M888 120C860 88 822 112 823 156C824 206 868 212 891 166"/><path d="M892 104C889 140 889 180 901 202"/>
+              <path d="M932 106C939 142 952 168 972 186"/><path d="M1018 103C1004 160 982 222 944 261"/>
+            </svg>
+            <button id="coinFlip" class="title-coin" type="button" aria-label="Flip the coin for a random game"><img data-sprite="coin" alt="" width="125" height="125"></button>
+          </span>
+          <svg class="swoosh" viewBox="0 0 1000 120" aria-hidden="true" preserveAspectRatio="none"><path d="M20 34C260 74 620 108 880 92C960 86 996 50 958 12"/></svg>
+        </h1>
+
+        <p class="lede">A new puzzle every day, <em class="under">all on one desk</em></p>
+        <p class="sub" id="heroSub">Open a folder to play. Flip the coin if you can’t choose.</p>
+        <div class="desk-actions">
+          <button id="randomBtn" class="px-btn" type="button">Flip the coin</button>
+          <a class="quiet" href="#desktop">Browse the folders</a>
+        </div>
       </div>
-      <div class="banner-btns">
-        <button id="sharedCopy" class="btn primary" type="button">Copy these tiers to mine</button>
-        <button id="sharedExit" class="btn" type="button">Back to my games</button>
-      </div>
-    </div>
 
-    <nav id="categories" class="chips" aria-label="Filter"></nav>
-
-    <div class="toolbar" id="listToolbar">
-      <div class="tier-filter" id="tierFilter" role="group" aria-label="Filter by fun tier"></div>
-      <label class="sort">
-        <span>Sort</span>
-        <select id="sort">
-          <option value="tier">Fun tier</option>
-          <option value="name">A–Z</option>
-          <option value="category">Category</option>
-        </select>
-      </label>
-    </div>
-
-    <p id="count" class="count" aria-live="polite"></p>
-
-    <section id="grid" class="grid"></section>
-
-    <section id="board" class="board" hidden>
-      <div class="board-head" id="boardHead">
-        <p class="board-hint">Drag games into a row to rate them. <span class="touch-only">On a phone: press and hold, then drag.</span> Or tap a game to pick its tier.</p>
-        <button id="shareBtn" class="btn" type="button">🔗 Share my tier list</button>
-      </div>
-      <div id="boardRows" class="board-rows"></div>
+      <div class="lawn" id="lawn" aria-hidden="true"></div>
     </section>
 
-    <div id="empty" class="empty" hidden>
-      <p id="emptyText"></p>
-      <button id="emptyAdd" class="btn primary" type="button">+ Add it as a new game</button>
-    </div>
+    <!-- The games -->
+    <section class="work" id="desktop">
+      <div class="work-head">
+        <h2 id="workTitle">Your games. <em class="under">Pick</em> a folder.</h2>
+        <p id="workNote"></p>
+      </div>
+
+      <div id="sharedBanner" class="note-card" hidden>
+        <div>
+          <h3>You’re looking at someone’s shared tier list</h3>
+          <p>Your own games and tiers are unchanged.</p>
+        </div>
+        <div class="row">
+          <button id="sharedCopy" class="px-btn small" type="button">Copy these tiers to mine</button>
+          <button id="sharedExit" class="btn" type="button">Back to my games</button>
+        </div>
+      </div>
+
+      <div class="win" id="win">
+        <div class="win-bar">
+          <div class="tabs" role="tablist" aria-label="View">
+            <button id="tabList" role="tab" type="button" aria-controls="grid">Folders</button>
+            <button id="tabBoard" role="tab" type="button" aria-controls="board">Tier board</button>
+          </div>
+          <span class="win-path" aria-hidden="true">C:\games</span>
+          <p id="count" class="win-count" aria-live="polite"></p>
+        </div>
+
+        <div class="win-tools" id="winTools">
+          <div class="tools-row">
+            <label class="search">
+              <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+              <input id="search" name="search" type="search" placeholder="Try flag, country or math…" autocomplete="off" spellcheck="false" aria-label="Search games">
+            </label>
+            <div class="tier-filter" id="tierFilter" role="group" aria-label="Filter by fun tier"></div>
+            <label class="sort" id="sortWrap"><span>Sort</span>
+              <select id="sort" name="sort">
+                <option value="tier">Fun tier</option>
+                <option value="name">Name</option>
+                <option value="category">Category</option>
+              </select>
+            </label>
+          </div>
+          <div id="categories" class="cats" role="group" aria-label="Filter by category"></div>
+        </div>
+
+        <div class="win-body">
+          <div id="grid" class="grid"></div>
+          <div id="board" class="board" hidden>
+            <div class="board-head" id="boardHead">
+              <p>Drag a game into a row to rate it, or tap it to pick a tier. <span class="touch-only">On a phone, press and hold first.</span></p>
+              <button id="shareBtn" class="btn" type="button"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg>Share my tier list</button>
+            </div>
+            <div id="boardRows" class="board-rows"></div>
+          </div>
+          <div id="empty" class="empty" hidden>
+            <p id="emptyText"></p>
+            <button id="emptyAdd" class="px-btn small" type="button">Add it as a new game</button>
+            <button id="emptyClear" class="btn" type="button">Clear the filters</button>
+          </div>
+        </div>
+
+        <div class="win-status">
+          <p id="statusText"></p>
+          <div class="today" id="today">
+            <span id="todayText"></span>
+            <span class="bar" aria-hidden="true"><i id="todayBar"></i></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="end">
+      <h2>Know one that’s <em class="under">missing?</em></h2>
+      <p>Paste a link and it gets its own folder, with a picture drawn from its name.</p>
+      <button id="addBtn2" class="px-btn" type="button">Add a game</button>
+      <p class="foot">Your list is saved in this browser. To move it to another device, open <button id="footSettings" class="linkish" type="button">settings</button> and export it.</p>
+    </section>
   </main>
 
-  <footer class="wrap foot">
-    <p id="footNote"></p>
-  </footer>
+  <!-- One game -->
+  <dialog id="playDialog" class="win-dialog play" aria-labelledby="playName">
+    <div class="win-bar">
+      <span class="win-path" id="playPath" aria-hidden="true"></span>
+      <button type="button" class="win-x" data-close aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="play-body">
+      <img id="playArt" class="play-art" alt="" width="320" height="220">
+      <div class="play-info">
+        <p id="playKicker" class="play-kicker" hidden></p>
+        <h2 id="playName"></h2>
+        <p id="playDesc"></p>
+        <p id="playMeta" class="play-meta"></p>
+      </div>
+    </div>
+    <div class="play-rate">
+      <h3 id="rateLabel">How fun is it?</h3>
+      <div id="playTiers" class="tier-picks" role="group" aria-labelledby="rateLabel"></div>
+    </div>
+    <div class="play-marks">
+      <button id="playFav" class="btn toggle" type="button"></button>
+      <button id="playPlayed" class="btn toggle" type="button"></button>
+      <span class="grow"></span>
+      <button id="playEdit" class="btn icon" type="button" title="Edit"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg><span>Edit</span></button>
+      <button id="playRemove" class="btn icon" type="button" title="Remove"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg><span>Remove</span></button>
+    </div>
+    <div class="play-go">
+      <button id="playAgain" class="btn" type="button" hidden>Flip again</button>
+      <a id="playLink" class="px-btn" target="_blank" rel="noopener noreferrer">Play</a>
+    </div>
+  </dialog>
 
-  <!-- Add / edit game -->
-  <dialog id="gameDialog" class="sheet">
-    <form id="gameForm" method="dialog">
+  <!-- Add / edit -->
+  <dialog id="gameDialog" class="win-dialog" aria-labelledby="gameDialogTitle">
+    <div class="win-bar">
+      <span class="win-path" aria-hidden="true">new folder</span>
+      <button type="button" class="win-x" data-close aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <form id="gameForm" class="dialog-pad" method="dialog" autocomplete="off">
       <h2 id="gameDialogTitle">Add a game</h2>
-      <label>Name <input name="name" required maxlength="60" placeholder="e.g. Wordle"></label>
-      <label>Link <input name="url" required inputmode="url" placeholder="e.g. wordle.com"></label>
+      <label>Name <input name="name" required maxlength="60" autocomplete="off" placeholder="Wordle…"></label>
+      <label>Link <input name="url" required inputmode="url" autocomplete="off" spellcheck="false" placeholder="wordle.com…"></label>
       <label>Category
-        <input name="category" list="categoryList" maxlength="30" placeholder="e.g. Words">
+        <input name="category" list="categoryList" maxlength="30" autocomplete="off" placeholder="Words…">
         <datalist id="categoryList"></datalist>
       </label>
-      <label>What is it? <span class="hint">(helps you find it later)</span>
-        <textarea name="description" rows="2" maxlength="160" placeholder="e.g. Guess the country from its flag"></textarea>
+      <label>What is it? <span class="hint">Helps you find it later</span>
+        <textarea name="description" rows="2" maxlength="160" placeholder="Guess the country from its flag…"></textarea>
       </label>
-      <fieldset class="tier-pick">
-        <legend>Fun tier</legend>
-        <div id="formTiers"></div>
+      <fieldset>
+        <legend>How fun is it?</legend>
+        <div id="formTiers" class="tier-picks"></div>
       </fieldset>
-      <label class="check"><input type="checkbox" name="favorite"> ★ Favorite (pin to the top)</label>
+      <label class="check"><input type="checkbox" name="favorite"> Favorite, keep it at the top</label>
       <div class="dialog-btns">
         <button type="button" class="btn" data-close>Cancel</button>
-        <button type="submit" class="btn primary">Save</button>
+        <button type="submit" class="px-btn small">Save</button>
       </div>
     </form>
   </dialog>
 
-  <!-- Tier picker -->
-  <dialog id="tierDialog" class="sheet small">
-    <h2>How fun is <span id="tierGameName"></span>?</h2>
-    <div id="tierOptions" class="tier-options"></div>
-    <p class="tier-legend" id="tierLegend"></p>
-    <div class="dialog-btns">
-      <button type="button" class="btn" data-close>Cancel</button>
+  <!-- Tier picker (tier board) -->
+  <dialog id="tierDialog" class="win-dialog slim" aria-labelledby="tierTitle">
+    <div class="win-bar">
+      <span class="win-path" aria-hidden="true">rate</span>
+      <button type="button" class="win-x" data-close aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="dialog-pad">
+      <h2 id="tierTitle">How fun is <span id="tierGameName"></span>?</h2>
+      <div id="tierOptions" class="tier-picks"></div>
     </div>
   </dialog>
 
-  <!-- Random game -->
-  <dialog id="randomDialog" class="sheet small">
-    <p class="random-kicker">🎲 Why not play…</p>
-    <div id="randomBody" class="random-body"></div>
-    <div class="dialog-btns">
-      <button type="button" class="btn" data-close>Close</button>
-      <button type="button" id="randomAgain" class="btn">🎲 Again</button>
-      <a id="randomPlay" class="btn primary" target="_blank" rel="noopener noreferrer">Play ▶</a>
+  <!-- Share -->
+  <dialog id="shareDialog" class="win-dialog slim" aria-labelledby="shareTitle">
+    <div class="win-bar">
+      <span class="win-path" aria-hidden="true">share</span>
+      <button type="button" class="win-x" data-close aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
-  </dialog>
-
-  <!-- Share link -->
-  <dialog id="shareDialog" class="sheet small">
-    <h2>Share your tier list</h2>
-    <p class="muted">Anyone with this link can see your tiers (not your other settings).</p>
-    <input id="shareUrl" class="share-url" readonly aria-label="Share link">
-    <div class="dialog-btns">
-      <button type="button" class="btn" data-close>Close</button>
-      <button type="button" id="shareNative" class="btn" hidden>Share…</button>
-      <button type="button" id="shareCopy" class="btn primary">Copy link</button>
+    <div class="dialog-pad">
+      <h2 id="shareTitle">Share your tier list</h2>
+      <p>Anyone with this link can see your tiers, and nothing else.</p>
+      <input id="shareUrl" name="share" readonly aria-label="Share link">
+      <div class="dialog-btns">
+        <button type="button" id="shareNative" class="btn" hidden>Send it to…</button>
+        <button type="button" id="shareCopy" class="px-btn small">Copy link</button>
+      </div>
     </div>
   </dialog>
 
   <!-- Settings -->
-  <dialog id="settingsDialog" class="sheet">
-    <h2>Settings</h2>
-
-    <section class="set-section">
-      <h3>🖼️ Display</h3>
-      <label class="check"><input type="checkbox" id="iconsToggle"> Show website icons <span class="hint">(loaded from Google)</span></label>
-    </section>
-
-    <section class="set-section">
-      <h3>💾 Backup &amp; move to another device</h3>
-      <p class="muted">Your list is saved in this browser. Export it here, then Import the file on your other device.</p>
-      <div class="set-btns">
-        <button id="exportBtn" class="btn" type="button">⬇ Export</button>
-        <label class="btn" tabindex="0">⬆ Import<input id="importInput" type="file" accept="application/json,.json" hidden></label>
-        <button id="resetBtn" class="btn danger-text" type="button">↺ Reset</button>
+  <dialog id="settingsDialog" class="win-dialog slim" aria-labelledby="settingsTitle">
+    <div class="win-bar">
+      <span class="win-path" aria-hidden="true">settings</span>
+      <button type="button" class="win-x" data-close aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="dialog-pad">
+      <h2 id="settingsTitle">Settings</h2>
+      <label class="check"><input type="checkbox" id="soundToggle"> Sound effects</label>
+      <label class="check"><input type="checkbox" id="petsToggle"> Let the cat and dog walk around</label>
+      <h3>Backup</h3>
+      <p>Your list lives in this browser. Export it here, then import the file on your other device.</p>
+      <div class="row">
+        <button id="exportBtn" class="btn" type="button">Export</button>
+        <button id="importBtn" class="btn" type="button">Import</button>
+        <input id="importInput" type="file" accept="application/json,.json" hidden>
+        <button id="resetBtn" class="btn danger" type="button">Reset everything</button>
       </div>
-    </section>
-
-    <div class="dialog-btns">
-      <button type="button" class="btn primary" data-close>Done</button>
     </div>
   </dialog>
 
   <!-- Confirm -->
-  <dialog id="confirmDialog" class="sheet small">
-    <p id="confirmText"></p>
-    <div class="dialog-btns">
-      <button type="button" class="btn" data-close>Cancel</button>
-      <button type="button" id="confirmOk" class="btn danger">Yes</button>
+  <dialog id="confirmDialog" class="win-dialog slim" aria-labelledby="confirmText">
+    <div class="dialog-pad">
+      <p id="confirmText" class="confirm-text"></p>
+      <div class="dialog-btns">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="button" id="confirmOk" class="px-btn small">Yes</button>
+      </div>
     </div>
   </dialog>
 
   <div id="toast" class="toast" role="status" popover="manual" hidden></div>
 
   <script src="games.js"></script>
+  <script src="art.js"></script>
+  <script src="toys.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
