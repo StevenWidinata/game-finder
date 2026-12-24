@@ -26,6 +26,8 @@ window.STARTER_GAMES = [
     description: "Find the secret word by how close in meaning your guesses are.", tags: ["meaning", "similar", "hot cold"] },
   { id: "contexto", name: "Contexto", url: "https://contexto.me/", category: "Words",
     description: "Guess the secret word; each guess is ranked by how related it is.", tags: ["meaning", "rank", "related"] },
+  { id: "wordjump", name: "WordJump", url: "https://wordjump.fun/", category: "Words",
+    description: "Change one letter at a time to climb from the start word to the target word.", tags: ["word ladder", "daily word", "letters"] },
   { id: "connections", name: "Connections", url: "https://www.nytimes.com/games/connections", category: "Words",
     description: "Sort 16 words into 4 groups that share something.", tags: ["nyt", "groups", "categories"] },
   { id: "strands", name: "Strands", url: "https://www.nytimes.com/games/strands", category: "Words",
