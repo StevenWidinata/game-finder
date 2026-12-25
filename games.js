@@ -158,6 +158,8 @@ window.STARTER_GAMES = [
     description: "Dropped somewhere in Street View, work out where you are.", tags: ["geoguessr", "street view", "map", "location"] },
   { id: "hexcodle", name: "Hexcodle", url: "https://hexcodle.com/", category: "Numbers & Logic",
     description: "See a color and guess its 6-digit hex code.", tags: ["color", "colour", "hex", "design", "code"] },
+  { id: "sundial-strait", name: "Sundial Strait", url: "https://lz020316.github.io/sundial-strait/#daily", category: "Numbers & Logic",
+    description: "Sail each route once and reach the lighthouse. Every crossing flips day and night.", tags: ["ferry", "islands", "path", "logic", "daily puzzle"] },
   { id: "colorfle", name: "Colorfle", url: "https://colorfle.com/", category: "Numbers & Logic",
     description: "Mix three colors to match the target color.", tags: ["color", "colour", "mix", "paint"] },
   { id: "movie-grid", name: "Movie Grid", url: "https://moviegrid.io/", category: "Music & Movies",
